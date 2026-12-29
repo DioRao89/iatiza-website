@@ -31,10 +31,10 @@ export const SERVICES: Service[] = [
     criteria: ["rapido", "enxuto"],
   },
   {
-    title: "Oráculo",
+    title: "Governança de IA",
     description:
-      "Respostas certeiras sobre o seu negócio, treinadas no seu contexto.",
-    icon: "visibility",
+      "Regras, acessos e visibilidade para o time usar IA com segurança.",
+    icon: "verified_user",
     criteria: ["rapido", "sob-medida"],
   },
   {

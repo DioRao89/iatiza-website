@@ -585,10 +585,16 @@ const Fade: FC = () => (
 )
 
 const Headline: FC = () => (
-  <h2 className="text-4xl md:text-6xl text-center font-bold absolute top-0 md:top-1/6 left-1/2 -translate-x-1/2 md:-translate-y-1/4 whitespace-nowrap">
-    Nada escapa
-    <br />
-    do <span className="text-primary">oráculo</span>
+  /* Three lines on phones, two from md up: each <br> belongs to one of the
+     two layouts, since the heading never wraps on its own. */
+  <h2 className="text-3xl md:text-5xl lg:text-6xl text-center font-bold absolute top-0 md:top-1/6 left-1/2 -translate-x-1/2 md:-translate-y-1/4 whitespace-nowrap">
+    Governança de IA
+    <br className="md:hidden" /> para
+    <br className="max-md:hidden" />{" "}
+    <span className="text-primary">
+      escalar
+      <br className="md:hidden" /> com segurança
+    </span>
   </h2>
 )
 
@@ -615,34 +621,38 @@ const Oracle: FC = () => (
         <div className="md:contents max-md:flex max-md:gap-4 max-md:-mx-gutter max-md:px-gutter max-md:scroll-px-gutter max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:py-4 max-md:-mt-20 no-scrollbar">
           <Card
             className="md:absolute md:top-1/2 md:left-1/12 md:-translate-y-1/2"
-            title="Respostas que ajudam de fato"
+            title="Use mais, arrisque menos"
             description={
               <>
-                Nada de bate-papo aberto que erra o alvo. O Oráculo{" "}
-                <b>entrega exatamente o que o seu negócio precisa saber</b>, sem
-                enrolação e sem achismo.
+                Governança não é freio.{" "}
+                <b>
+                  É o que permite levar IA para a empresa toda sem perder o
+                  controle
+                </b>
+                .
               </>
             }
           />
           <Card
             className="md:absolute md:top-1/2 md:right-1/12 md:-translate-y-1/2"
-            title="Limitado e com propósito"
+            title="Padrão para todo o time"
             description={
               <>
-                Diferente de um agente genérico, o Oráculo foi construído com escopo
-                definido, <b>menos é mais quando o objetivo é resultado certeiro</b>
-                , não conversa infinita.
+                Mesmas ferramentas, mesmas regras, mesmo nível de qualidade.{" "}
+                <b>O resultado deixa de depender de quem está usando</b>.
               </>
             }
           />
           <Card
             className="md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/12"
-            title="Direto ao ponto do seu negócio"
+            title="Pronta para auditoria"
             description={
               <>
-                Treinado com o contexto real da sua empresa, o Oráculo enxerga
-                exatamente onde procurar e{" "}
-                <b>entrega a resposta certa na velocidade que o negócio exige</b>.
+                Uso registrado, acessos definidos, dados rastreáveis.{" "}
+                <b>
+                  Quando perguntarem como a empresa usa IA, a resposta já existe
+                </b>
+                .
               </>
             }
           />
