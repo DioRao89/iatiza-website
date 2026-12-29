@@ -28,15 +28,15 @@ type Teammate = {
    on the outer edges on purpose: their photos are not cut off at the sides,
    so they suit the slots that bleed past the screen. */
 const LEFT: Teammate[] = [
-  { name: "Cristina", title: "Estrategista de Algoritmos", picture: cristina },
-  { name: "Dionisio", title: "Chefe de Iatização", picture: dionisio },
-  { name: "Eduardo", title: "Detetive de Gargalos", picture: eduardo },
+  { name: "Cristina", title: "Estratégia e Novos Negócios", picture: cristina },
+  { name: "Dionísio", title: "Fundador e Head de IA", picture: dionisio },
+  { name: "Eduardo", title: "Operações e Projetos", picture: eduardo },
 ]
 
 const RIGHT: Teammate[] = [
-  { name: "Geovane", title: "Piloto de Agentes", picture: geovane },
-  { name: "Kassio", title: "Cientista de Hipóteses", picture: kassio },
-  { name: "Letícia", title: "Poeta dos Prompts", picture: leticia },
+  { name: "Geovane", title: "Engenharia de IA", picture: geovane },
+  { name: "Kássio", title: "Dados e Analytics", picture: kassio },
+  { name: "Letícia", title: "Jurídico e Financeiro", picture: leticia },
 ]
 
 /**
