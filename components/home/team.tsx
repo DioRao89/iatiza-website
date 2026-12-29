@@ -1,7 +1,7 @@
 "use client"
 
 import Image, { ImageProps } from "next/image"
-import { FC, useRef } from "react"
+import { CSSProperties, FC, useRef } from "react"
 import {
   cubicBezier,
   easeOut,
@@ -47,18 +47,38 @@ const RIGHT: Teammate[] = [
  */
 const SLOT_RATIO = 1.5
 
-/** Per-slot height and overlap, from the outer edge in towards the centre. */
-const SLOTS: { depth: Depth; height: number; overlap: string }[] = [
-  { depth: 3, height: 600, overlap: "50" },
-  { depth: 2, height: 550, overlap: "120" },
-  { depth: 1, height: 475, overlap: "110" },
-]
+/**
+ * The scene was drawn in pixels for a screen at least this wide. On anything
+ * narrower the figures on the outer edges, and the names over their heads,
+ * used to run off the screen.
+ */
+const DESIGN_WIDTH = 1480
 
-/** Written out in full so Tailwind can see the class names. */
-const OVERLAP_CLASS: Record<"left" | "right", Record<string, string>> = {
-  left: { "50": "-ml-90", "120": "-ml-130", "110": "-ml-120" },
-  right: { "50": "-mr-90", "120": "-mr-130", "110": "-mr-120" },
-}
+/**
+ * One design pixel. It is a whole pixel from DESIGN_WIDTH up and shrinks with
+ * the screen below that, so every measure of the scene written with `px()`
+ * scales down together and the scene keeps its proportions instead of being
+ * cut off. Plain `min()` and `calc()`, so it works in every browser.
+ */
+const UNIT = { "--u": `min(1px, 100vw / ${DESIGN_WIDTH})` } as CSSProperties
+
+/** A length in design pixels. */
+const px = (value: number) => `calc(${value} * var(--u))`
+
+/**
+ * Text only shrinks half as much as the scene around it, so the names are
+ * still readable on a small laptop.
+ */
+const text = (value: number) =>
+  `calc(${value / 2}px + ${value / 2} * var(--u))`
+
+/** Per-slot height and overlap, from the outer edge in towards the centre.
+    The overlap is how far the slot is pulled back over the one before it. */
+const SLOTS: { depth: Depth; height: number; overlap: number }[] = [
+  { depth: 3, height: 600, overlap: 360 },
+  { depth: 2, height: 550, overlap: 520 },
+  { depth: 1, height: 475, overlap: 480 },
+]
 
 /* -------------------------------------------------------------------------
  * The reveal
@@ -127,18 +147,18 @@ const HEADLINE_SCALE = 0.4
 
 type TeammateProps = Teammate & {
   height: number
+  overlap: number
   depth: Depth
   progress: MotionValue<number>
   invert?: boolean
-  className?: string
 }
 
 const Teammate: FC<TeammateProps> = ({
   name,
   picture,
   title,
-  className,
   height,
+  overlap,
   depth,
   progress,
   invert,
@@ -162,18 +182,32 @@ const Teammate: FC<TeammateProps> = ({
 
   return (
     <motion.div
-      style={{ x }}
-      className={`flex flex-col gap-16 items-center ${DEPTH_CLASS[depth]} ${className}`}
+      style={{
+        x,
+        gap: px(64),
+        [invert ? "marginRight" : "marginLeft"]: px(-overlap),
+      }}
+      className={`flex flex-col items-center ${DEPTH_CLASS[depth]}`}
     >
       <motion.div style={{ opacity }} className="flex flex-col">
-        <span className="text-sm font-bold text-background">{name}</span>
-        <span className="text-xs text-background">{title}</span>
+        <span
+          className="font-bold text-background whitespace-nowrap"
+          style={{ fontSize: text(14) }}
+        >
+          {name}
+        </span>
+        <span
+          className="text-background whitespace-nowrap"
+          style={{ fontSize: text(12) }}
+        >
+          {title}
+        </span>
       </motion.div>
       <Image
         src={picture}
         alt={name}
         className={`object-contain object-bottom ${invert ? "-scale-x-100" : ""}`}
-        style={{ height, width: height * SLOT_RATIO }}
+        style={{ height: px(height), width: px(height * SLOT_RATIO) }}
       />
     </motion.div>
   )
@@ -215,14 +249,25 @@ const Divider: FC<DividerProps> = ({ className }) => (
  * breaking the stickiness.
  * ---------------------------------------------------------------------- */
 
-const HeadlineCopy: FC = () => (
+/**
+ * `scene` is the desktop scene: there the copy sits in the gap between the two
+ * inner figures, so it is sized in design pixels and narrows with that gap
+ * instead of running in behind the faces.
+ */
+const HeadlineCopy: FC<{ scene?: boolean }> = ({ scene }) => (
   <>
-    <h2 className="text-3xl font-bold text-primary">
+    <h2
+      className="text-3xl font-bold text-primary"
+      style={scene ? { fontSize: px(30) } : undefined}
+    >
       Equipe completa
       <br />
       <span className="text-background">pra abrir caminho</span>
     </h2>
-    <p className="text-background text-sm md:w-2/5">
+    <p
+      className={`text-background text-sm ${scene ? "" : "md:w-2/5"}`}
+      style={scene ? { fontSize: text(14), width: px(240) } : undefined}
+    >
       Um <b>time multidisciplinar pra te acompanhar em cada passo</b> da
       jornada, da implementação até o resultado final.
     </p>
@@ -247,7 +292,7 @@ const Headline: FC<{ progress: MotionValue<number> }> = ({ progress }) => {
       style={{ opacity, scale }}
       className="absolute left-1/2 top-1/2 -translate-x-1/2  flex flex-col items-center text-center"
     >
-      <HeadlineCopy />
+      <HeadlineCopy scene />
     </motion.div>
   )
 }
@@ -276,7 +321,10 @@ const Curtains: FC<{ progress: MotionValue<number> }> = ({ progress }) => {
 }
 
 /* -------------------------------------------------------------------------
- * Phones
+ * Phones and tablets
+ *
+ * Below 1024px the desktop scene does not fit even scaled down, so tablets
+ * get this row too, with about two and a half people in view.
  *
  * No curtains, no parallax and no mirroring: the headline, then everyone in
  * one swipeable row, all facing the same way with their name over their
@@ -287,7 +335,7 @@ const Curtains: FC<{ progress: MotionValue<number> }> = ({ progress }) => {
 const TEAM = [...LEFT, ...RIGHT]
 
 const TeamMobile: FC = () => (
-  <div className="md:hidden isolate bg-foreground relative pt-24">
+  <div className="lg:hidden isolate bg-foreground relative pt-24">
     <div className="absolute inset-0 flex">
       <div className="flex-1 h-full bg-radial-[100%_50%_at_left_center] from-primary to-transparent" />
       <div className="flex-1 h-full bg-radial-[100%_50%_at_right_center] from-primary to-transparent" />
@@ -303,7 +351,7 @@ const TeamMobile: FC = () => (
       {TEAM.map(({ name, title, picture }, index) => (
         <div
           key={name}
-          className="relative shrink-0 basis-[80%] not-first:-ml-[15%] snap-start flex flex-col items-center gap-6"
+          className="relative shrink-0 basis-[80%] not-first:-ml-[15%] md:basis-[45%] md:not-first:-ml-[8%] snap-start flex flex-col items-center gap-6"
           style={{ zIndex: TEAM.length - index }}
         >
           <div className="flex flex-col">
@@ -313,7 +361,7 @@ const TeamMobile: FC = () => (
           <Image
             src={picture}
             alt={name}
-            sizes="80vw"
+            sizes="(min-width: 768px) 45vw, 80vw"
             className="w-full aspect-9/10 object-contain object-bottom"
           />
         </div>
@@ -344,13 +392,23 @@ const TeamDesktop: FC = () => {
   })
 
   return (
-    <div ref={section} className="max-md:hidden pt-16 bg-foreground relative">
+    <div
+      ref={section}
+      style={UNIT}
+      /* Clipped sideways: the outer figures are wider than the screen on
+         purpose, and without this the page could be scrolled to the side.
+         `clip` rather than `hidden`, which would break the sticky scene. */
+      className="max-lg:hidden pt-16 bg-foreground relative overflow-x-clip"
+    >
       <div className="sticky top-0">
         <div className="absolute inset-0 flex">
           <div className="flex-1 h-full bg-radial-[100%_50%_at_left_center] from-primary to-transparent" />
           <div className="flex-1 h-full bg-radial-[100%_50%_at_right_center] from-primary to-transparent" />
         </div>
-        <div className="container flex pt-32 relative">
+        <div
+          className="container flex relative"
+          style={{ maxWidth: px(1200), paddingTop: px(128) }}
+        >
           <div className="flex-1 flex items-end">
             {LEFT.map((teammate, index) => (
               <Teammate
@@ -358,7 +416,7 @@ const TeamDesktop: FC = () => {
                 {...teammate}
                 depth={SLOTS[index].depth}
                 height={SLOTS[index].height}
-                className={OVERLAP_CLASS.left[SLOTS[index].overlap]}
+                overlap={SLOTS[index].overlap}
                 progress={scrollYProgress}
               />
             ))}
@@ -375,7 +433,7 @@ const TeamDesktop: FC = () => {
                   invert
                   depth={slot.depth}
                   height={slot.height}
-                  className={OVERLAP_CLASS.right[slot.overlap]}
+                  overlap={slot.overlap}
                   progress={scrollYProgress}
                 />
               )
