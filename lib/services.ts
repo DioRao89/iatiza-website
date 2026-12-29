@@ -33,7 +33,7 @@ export const SERVICES: Service[] = [
   {
     title: "Governança de IA",
     description:
-      "Regras, acessos e visibilidade para o time usar IA com segurança.",
+      "Regras, acessos e acompanhamento pra sua equipe usar IA com segurança e você enxergar o resultado.",
     icon: "verified_user",
     criteria: ["rapido", "sob-medida"],
   },

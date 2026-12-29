@@ -589,11 +589,11 @@ const Headline: FC = () => (
      two layouts, since the heading never wraps on its own. */
   <h2 className="text-3xl md:text-5xl lg:text-6xl text-center font-bold absolute top-0 md:top-1/6 left-1/2 -translate-x-1/2 md:-translate-y-1/4 whitespace-nowrap">
     Governança de IA
-    <br className="md:hidden" /> para
+    <br className="md:hidden" /> pra
     <br className="max-md:hidden" />{" "}
     <span className="text-primary">
-      escalar
-      <br className="md:hidden" /> com segurança
+      crescer
+      <br className="md:hidden" /> sem susto
     </span>
   </h2>
 )
@@ -621,13 +621,13 @@ const Oracle: FC = () => (
         <div className="md:contents max-md:flex max-md:gap-4 max-md:-mx-gutter max-md:px-gutter max-md:scroll-px-gutter max-md:overflow-x-auto max-md:snap-x max-md:snap-mandatory max-md:py-4 max-md:-mt-20 no-scrollbar">
           <Card
             className="md:absolute md:top-1/2 md:left-1/12 md:-translate-y-1/2"
-            title="Use mais, arrisque menos"
+            title="Todo mundo usa, ninguém se perde"
             description={
               <>
-                Governança não é freio.{" "}
+                Seu time provavelmente já usa IA. Com regra clara,{" "}
                 <b>
-                  É o que permite levar IA para a empresa toda sem perder o
-                  controle
+                  dá pra levar pra empresa toda sabendo quem usa, pra quê e o
+                  que mudou
                 </b>
                 .
               </>
@@ -635,24 +635,24 @@ const Oracle: FC = () => (
           />
           <Card
             className="md:absolute md:top-1/2 md:right-1/12 md:-translate-y-1/2"
-            title="Padrão para todo o time"
+            title="O padrão é da empresa"
             description={
               <>
-                Mesmas ferramentas, mesmas regras, mesmo nível de qualidade.{" "}
-                <b>O resultado deixa de depender de quem está usando</b>.
+                Mesmas ferramentas, mesmas regras, mesmo cuidado com a
+                qualidade.{" "}
+                <b>O trabalho sai bem feito seja quem for que esteja usando</b>,
+                e o que o time aprende fica na casa.
               </>
             }
           />
           <Card
             className="md:absolute md:bottom-0 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/12"
-            title="Pronta para auditoria"
+            title="Perguntou, tá respondido"
             description={
               <>
-                Uso registrado, acessos definidos, dados rastreáveis.{" "}
-                <b>
-                  Quando perguntarem como a empresa usa IA, a resposta já existe
-                </b>
-                .
+                Uso registrado, acessos definidos, dados rastreáveis. Quando a
+                diretoria, o cliente ou a auditoria quiser saber como vocês usam
+                IA, <b>a resposta já está pronta</b>.
               </>
             }
           />
