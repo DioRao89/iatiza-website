@@ -1,6 +1,7 @@
 import Footer from "@/components/app/footer"
 import Header from "@/components/app/header"
 import StructuredData from "@/components/app/structured-data"
+import About from "@/components/home/about"
 import Cases from "@/components/home/cases"
 import Form from "@/components/home/form"
 import GraphLine from "@/components/home/graph-line"
@@ -32,6 +33,7 @@ export default function Home() {
           <Method />
           <Cases />
           <Quotes />
+          <About />
           <Oracle />
           <Services />
           <Team />

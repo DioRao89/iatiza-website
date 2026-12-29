@@ -198,12 +198,16 @@ const Carousel = <T extends Testimony>({
         <ul
           ref={track}
           onScroll={update}
-          /* Full screen width: the margins pull the row out to the viewport's
-             edges and the matching padding puts the first card back in line
-             with the container (snap padding is set from it above). Slide
-             widths are % of the content box, so they still size against the
-             container. */
-          className="no-scrollbar relative flex gap-6 overflow-x-auto overscroll-x-contain snap-x snap-mandatory touch-pan-x touch-pan-y py-2 -mx-[calc(50vw-50%)] px-[calc(50vw-50%)]"
+          /* Phones: full screen width. The margins pull the row out to the
+             viewport's edges and the matching padding puts the first card
+             back in line with the container (snap padding is set from it
+             above). Slide widths are % of the content box, so they still
+             size against the container.
+             Desktop: the row stays inside its column, so the cards in view
+             sit centred under the headline instead of trailing off towards
+             the right edge of the screen. The half-rem of bleed is only
+             room for the cards' shadows. */
+          className="no-scrollbar relative flex gap-6 overflow-x-auto overscroll-x-contain snap-x snap-mandatory touch-pan-x touch-pan-y py-2 max-md:-mx-[calc(50vw-50%)] max-md:px-[calc(50vw-50%)] md:-mx-2 md:px-2"
         >
           {items.map((item, index) => (
             <li
