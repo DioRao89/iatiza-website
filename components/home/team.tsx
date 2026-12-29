@@ -36,7 +36,7 @@ const LEFT: Teammate[] = [
 const RIGHT: Teammate[] = [
   { name: "Letícia", title: "Jurídico e Financeiro", picture: leticia },
   { name: "Geovane", title: "Engenharia de IA", picture: geovane },
-  { name: "Dionísio", title: "Fundador e Head de IA", picture: dionisio },
+  { name: "Dionísio", title: "Professor e Head de IA", picture: dionisio },
 ]
 
 /**
